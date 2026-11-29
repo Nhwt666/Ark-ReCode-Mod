@@ -13,6 +13,7 @@ overlay nhỏ, không bao giờ vào tiến trình game nếu bạn không yêu 
 ![language](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square)
 ![build](https://github.com/Nhwt666/Ark-ReCode-Mod/actions/workflows/build.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![discord](https://img.shields.io/badge/Discord-nhwt-5865F2?style=flat-square&logo=discord&logoColor=white)
 
 [Cài đặt](#cài-đặt) · [Dùng](#dùng) · [Cơ chế](#cơ-chế) · [Test](#test) · [FAQ](docs/FAQ.md) · [English](README.md)
 
@@ -102,6 +103,27 @@ arkmod_stealth.cpp   DLL: hook, giới hạn, log
 scan.h / tramp.h     scanner chữ ký, đuôi trampoline
 tools/               test tĩnh, đọc log, đọc crash dump
 ```
+
+---
+
+## Game vừa update?
+
+Game ra patch, menu vẫn mở nhưng damage hay speed không có tác dụng — nghĩa là prologue đã đổi và hook từ chối cài. Cách báo nhanh nhất:
+
+1. Chạy `python tools\check_build.py`, copy toàn bộ output.
+2. Ghi version game / ngày update (hoặc số version trên launcher).
+3. Nói rõ chức năng nào hỏng.
+
+**Discord: `nhwt`** — nhắn riêng nhanh hơn mở issue.
+
+```
+signature : found once
+section   : il2cpp
+rva       : 0x73a1c0
+expected  : 0x7391c0
+```
+
+Chỉ riêng output đó thường đã đủ để biết chữ ký bị dời (dễ, scanner tự xử) hay thân hàm đổi (cần byte mới). Cả hai đều sửa nhanh; không có nó thì phải đoán.
 
 ---
 

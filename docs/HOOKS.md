@@ -147,6 +147,8 @@ not stay stuck at 5x after the hook is gone.
 
 ## When the game updates
 
+0. If it stops patching, send the output of `python tools\check_build.py` to **`nhwt` on
+   Discord** with the game version — that is the report that makes a fix fast.
 1. `python tools\check_build.py` — is the signature still there, in which section, at what RVA.
 2. If the RVA moved but the signature matches, the scanner handles it.
 3. If the prologue changed, the mod refuses to patch; update the prologue array and

@@ -43,6 +43,11 @@ If a prologue really changed, the fix is a small edit to `arkmod_stealth.cpp` pl
 `python tools\test_attrate.py` to confirm the bytes. See
 [docs/HOOKS.md](HOOKS.md#when-the-game-updates).
 
+**Tell me about the update:** run `python tools\check_build.py`, copy the output, and DM
+**`nhwt` on Discord** with the game version and which feature stopped working. That
+report is usually enough to publish new offsets the same day; otherwise I have to
+reproduce the patch blind.
+
 ## Why is there no release binary?
 
 Three reasons, in order of how much they matter:

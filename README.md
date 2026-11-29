@@ -13,6 +13,7 @@ overlay that never enters the game process unless you ask it to.
 ![language](https://img.shields.io/badge/C%2B%2B-20-00599C?style=flat-square)
 ![build](https://github.com/Nhwt666/Ark-ReCode-Mod/actions/workflows/build.yml/badge.svg)
 ![license](https://img.shields.io/badge/license-MIT-green?style=flat-square)
+![discord](https://img.shields.io/badge/Discord-nhwt-5865F2?style=flat-square&logo=discord&logoColor=white)
 
 [Install](#install) · [Usage](#usage) · [How it works](#how-it-works) · [Tests](#tests) · [FAQ](docs/FAQ.md) · [Tiếng Việt](README.vi.md)
 
@@ -101,6 +102,27 @@ arkmod_stealth.cpp   the DLL: hooks, limits, logging
 scan.h / tramp.h     signature scanner, trampoline tail
 tools/               static checks, log report, crash-dump reader
 ```
+
+---
+
+## Game updated?
+
+A patch lands, the overlay opens but damage or speed does nothing — that means a prologue changed and the hooks refused to install. This is the fastest way to get it fixed:
+
+1. Run `python tools\check_build.py` and copy the whole output.
+2. Note the game version / update date (or the version shown on the launcher).
+3. Tell me which feature stopped working.
+
+**Discord: `nhwt`** — a DM reaches me faster than an issue does.
+
+```
+signature : found once
+section   : il2cpp
+rva       : 0x73a1c0
+expected  : 0x7391c0
+```
+
+That output alone usually tells me whether the signature moved (easy, scanner handles it) or the function body changed (needs new bytes). Both are quick fixes; without it I am guessing.
 
 ---
 
