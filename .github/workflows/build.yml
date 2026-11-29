@@ -1,0 +1,43 @@
+name: build
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up MSVC
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      - name: Build (DLL + single-file exe)
+        shell: cmd
+        run: mod\build.bat nopause
+
+      - name: Native tests
+        shell: cmd
+        run: mod\build_tests.bat
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install test deps
+        run: pip install pefile
+
+      - name: Static tests
+        shell: cmd
+        run: |
+          python tools\test_launcher.py
+          python tools\test_menu.py
+          python tools\test_instant.py
+          python tools\test_speed.py
+          python tools\test_report.py
+          python tools\test_artifacts.py

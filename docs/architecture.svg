@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" width="880" height="300" role="img" aria-label="Ark ReCode Mod architecture: SAFE tier uses window calls only, RISK tier injects three hooks">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6b7688"/>
+    </marker>
+    <style>
+      .bg   { fill: #0d1017; }
+      .card { fill: #171b24; stroke: #2a3140; stroke-width: 1.5; }
+      .t    { fill: #e6e9f0; font: 600 16px "Segoe UI", system-ui, sans-serif; }
+      .s    { fill: #9aa3b2; font: 400 13px "Segoe UI", system-ui, sans-serif; }
+      .tag  { font: 700 12px "Segoe UI", system-ui, sans-serif; letter-spacing: 1.5px; }
+      .safe { fill: #4ac48a; }
+      .risk { fill: #ee9040; }
+      .ln   { stroke: #6b7688; stroke-width: 1.6; fill: none; }
+    </style>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="880" height="300" rx="14"/>
+
+  <!-- left -->
+  <rect class="card" x="24" y="100" width="200" height="100" rx="12"/>
+  <text class="t" x="44" y="140">Ark Mod.exe</text>
+  <text class="s" x="44" y="164">menu · presets · config</text>
+
+  <!-- middle lanes -->
+  <rect class="card" x="300" y="38" width="280" height="76" rx="12"/>
+  <text class="tag safe" x="320" y="66">SAFE</text>
+  <text class="s" x="320" y="92">SetWindowLongPtr · SetWindowPos</text>
+
+  <rect class="card" x="300" y="186" width="280" height="76" rx="12"/>
+  <text class="tag risk" x="320" y="214">RISK</text>
+  <text class="s" x="320" y="240">inject → 3 inline hooks</text>
+
+  <!-- right -->
+  <rect class="card" x="656" y="100" width="200" height="100" rx="12"/>
+  <text class="t" x="676" y="140">Game process</text>
+  <text class="s" x="676" y="164">Unity · IL2CPP · GameAssembly</text>
+
+  <!-- arrows -->
+  <path class="ln" marker-end="url(#a)" d="M224 130 C 262 130, 262 76, 296 76"/>
+  <path class="ln" marker-end="url(#a)" d="M580 76 C 620 76, 620 120, 652 120"/>
+
+  <path class="ln" marker-end="url(#a)" d="M224 170 C 262 170, 262 224, 296 224"/>
+  <path class="ln" marker-end="url(#a)" d="M580 224 C 620 224, 620 180, 652 180"/>
+</svg>

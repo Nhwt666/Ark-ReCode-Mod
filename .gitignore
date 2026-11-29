@@ -1,0 +1,19 @@
+# build output
+mod/out*/
+mod/tmp/
+mod/build_tag.h
+*.obj
+*.lib
+*.exp
+*.pdb
+*.ilk
+
+# do not ship binaries
+*.exe
+*.dll
+
+# local runs and scratch
+RUN/
+tmp_*/
+tmp_sim/
+*.log
